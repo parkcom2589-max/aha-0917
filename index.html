@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>투두리스트</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <h1 class="app__title">투두리스트</h1>
+      <nav class="tabs" role="tablist" aria-label="보기 전환">
+        <button id="tab-list" class="tab tab--active" role="tab" aria-selected="true" aria-controls="panel-list">리스트</button>
+        <button id="tab-calendar" class="tab" role="tab" aria-selected="false" aria-controls="panel-calendar">달력</button>
+      </nav>
+    </header>
+
+    <section class="panel panel--active" id="panel-list" role="tabpanel" aria-labelledby="tab-list">
+      <form id="task-form" class="task-form" autocomplete="off">
+        <div class="task-form__row">
+          <label class="task-form__label" for="task-title">할 일</label>
+          <input id="task-title" class="input" type="text" placeholder="예: 우유 사기" required>
+        </div>
+        <div class="task-form__row">
+          <label class="task-form__label" for="task-date">날짜</label>
+          <input id="task-date" class="input" type="date" required>
+        </div>
+        <div class="task-form__row">
+          <label class="task-form__label" for="task-notes">메모 (선택)</label>
+          <input id="task-notes" class="input" type="text" placeholder="메모를 입력하세요">
+        </div>
+        <div class="task-form__actions">
+          <button type="submit" class="btn btn--primary" id="submit-btn">추가</button>
+          <button type="button" class="btn" id="cancel-edit-btn" hidden>취소</button>
+        </div>
+      </form>
+
+      <div class="task-filters">
+        <label class="chip">
+          <input type="checkbox" id="filter-completed">
+          <span>완료 보기</span>
+        </label>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+    </section>
+
+    <section class="panel" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
+      <div class="calendar__header">
+        <button class="icon-btn" id="prev-month" aria-label="이전 달">◀</button>
+        <div class="calendar__title" id="calendar-title"></div>
+        <button class="icon-btn" id="next-month" aria-label="다음 달">▶</button>
+      </div>
+      <div class="calendar">
+        <div class="calendar__grid" id="calendar-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer class="app__footer">
+      <small>로컬에 자동 저장됩니다.</small>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
+
+
